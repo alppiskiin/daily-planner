@@ -10,6 +10,18 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Ana renk — lacivert */
+  --color-primary-50: #E6F1FB;
+  --color-primary-100: #B5D4F4;
+  --color-primary-600: #185FA5;
+  --color-primary-800: #0C447C;
+  --color-primary-900: #042C53;
+
+  /* Vurgu rengi — amber */
+  --color-accent-50: #FAEEDA;
+  --color-accent-600: #BA7517;
+  --color-accent-800: #633806;
 }
 
 @media (prefers-color-scheme: dark) {
