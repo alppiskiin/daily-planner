@@ -144,7 +144,7 @@ export default async function Home() {
                 <h2 className="text-sm font-medium tracking-tight text-black dark:text-zinc-50">
                   Bugün
                 </h2>
-                <span className="rounded-full bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-800">
+                <span className="rounded-full bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-800 dark:bg-primary-950 dark:text-primary-100">
                   {data.todayCount} etkinlik
                 </span>
               </div>
@@ -188,7 +188,7 @@ export default async function Home() {
               <h2 className="text-sm font-medium tracking-tight text-black dark:text-zinc-50">
                 Akıllı öneriler
               </h2>
-              <span className="rounded-full bg-accent-50 px-2.5 py-1 text-xs font-medium text-accent-800">
+              <span className="rounded-full bg-accent-50 px-2.5 py-1 text-xs font-medium text-accent-800 dark:bg-accent-950 dark:text-accent-100">
                 Gemini
               </span>
             </div>

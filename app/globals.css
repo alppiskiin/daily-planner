@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: next-themes <html class="dark"> ile uyumlu */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -18,17 +26,17 @@
   --color-primary-800: #0C447C;
   --color-primary-900: #042C53;
 
+  /* Ana renk dark mode varyantları */
+  --color-primary-950: #020f20;
+
   /* Vurgu rengi — amber */
   --color-accent-50: #FAEEDA;
+  --color-accent-100: #F5D9A8;
   --color-accent-600: #BA7517;
   --color-accent-800: #633806;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Amber dark mode varyantı */
+  --color-accent-950: #100800;
 }
 
 body {
