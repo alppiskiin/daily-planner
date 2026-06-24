@@ -52,6 +52,7 @@ export default function CalendarGrid({
 
       {selected && (
         <EventModal
+          key={selected.id}
           event={selected}
           onClose={() => setSelected(null)}
           onDeleted={() => {

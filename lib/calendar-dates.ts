@@ -165,6 +165,34 @@ export function nowPosition(): number | null {
   return (hours - HOUR_START) / WINDOW_HOURS;
 }
 
+// --- datetime-local input dönüşümleri -------------------------------------
+
+/**
+ * Bir ISO datetime'ı <input type="datetime-local"> değerine çevirir:
+ * Istanbul yerel saatiyle "yyyy-mm-ddThh:mm".
+ */
+export function isoToLocalInput(iso: string): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIME_ZONE,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).formatToParts(new Date(iso));
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}T${get('hour')}:${get('minute')}`;
+}
+
+/**
+ * datetime-local değerini ("yyyy-mm-ddThh:mm", Istanbul yerel) sabit
+ * offsetli ISO string'e çevirir.
+ */
+export function localInputToIso(value: string): string {
+  return `${value}:00${TZ_OFFSET}`;
+}
+
 // --- URL yardımcıları ------------------------------------------------------
 
 export function normalizeView(v: string | string[] | undefined): CalendarView {
